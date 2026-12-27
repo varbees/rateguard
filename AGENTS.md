@@ -127,12 +127,12 @@ opensrc path github.com/varbees/rateguard/packages/sdk-go
 1. **Parity across 3 SDKs.** If you add a feature to Go, add it to Node and Python in the same commit or the very next commit. Same algorithm, same API, same behavior.
 2. **Tests before merge.** Every commit must pass `go test`, `bun test`, `pytest`.
 3. **No new dependencies without reason.** The Go Prometheus endpoint uses stdlib only. Follow that pattern.
-4. **Commit as varbees.** Conventional Commits: `feat(sdk-go):`, `fix(sdk-node):`, `docs:`, `chore:`.
-5. **No Co-Authored-By.** Author is always `varbees <harshavar968@gmail.com>`.
-6. **The SDKs stay proxy-free; companion tools are sanctioned, scoped, and separate.** The core positioning — in-process, zero extra infrastructure — is for code you own. `packages/dashboard` (observability/control-center UI) is a deliberate, explicitly-approved companion tool — it lives in its own `packages/*` directory, depends on the SDK like any consumer, and never gets imported by the SDKs themselves. Billing, marketplace, and multi-tenant-platform code still don't belong here — the legacy full-stack product is on `legacy/full-stack`.
+4. **Conventional Commits.** `feat(sdk-go):`, `fix(sdk-node):`, `docs:`, `chore:`.
+5. **One change per commit.** Say what changed and why; leave tool-generated trailers out.
+6. **The SDKs stay proxy-free; companion tools are sanctioned, scoped, and separate.** The core positioning — in-process, zero extra infrastructure — is for code you own. `packages/dashboard` (observability/control-center UI) is a companion tool — it lives in its own `packages/*` directory, depends on the SDK like any consumer, and never gets imported by the SDKs themselves. Billing, marketplace, and multi-tenant-platform code don't belong here.
 7. **Verify formulas.** Every formula must cite its source (RFC, Wikipedia, academic paper). No hand-waving.
 8. **Model pricing must be verifiable.** Every price in the pricing table must be checkable against the provider's public pricing page as of the commit date.
-9. **A feature isn't done until it's wired.** A module that exists but isn't exported from the package entry point, isn't reachable through the middleware/facade, or isn't exercised by a test that drives the public surface is NOT a feature — don't mark it ✅ or document it as shipped. (July 2026 audit found MCP tools, guardrails, loop detection, GenAI OTel, and Prometheus counters all existed as files but were unreachable by users.)
+9. **A feature isn't done until it's wired.** A module that exists but isn't exported from the package entry point, isn't reachable through the middleware/facade, or isn't exercised by a test that drives the public surface is NOT a feature — don't mark it ✅ or document it as shipped.
 10. **Pre-flight queries must never consume.** Anything advertised as a "check before you call" (MCP tools, dashboards) must use Peek/read-only paths — never `Allow()`, which consumes a token, and never `breaker.Allow()`, which claims the half-open probe.
 11. **Transports must be byte-transparent.** The outbound wrapper delivers the exact bytes the provider sent — never rewrite line endings, never buffer a stream whole, never alter framing. Usage extraction happens on a bounded side-scan (see `sse_usage.go`).
 12. **Streaming usage events must be decoded individually and merged with MAX semantics.** OpenAI sends `"usage":null` in every intermediate chunk; Anthropic splits input (message_start) from output (message_delta) and repeats fields. Concatenating chunks or summing fields double-counts — all three SDKs merge per-event maxima.
@@ -191,3 +191,7 @@ opensrc path github.com/varbees/rateguard/packages/sdk-go
 - OTel GenAI conventions: https://github.com/open-telemetry/semantic-conventions/blob/main/docs/gen-ai
 - OTel HTTP conventions: https://opentelemetry.io/docs/specs/semconv/http
 - Prometheus exposition format: https://prometheus.io/docs/instrumenting/exposition_formats/
+
+## Package names
+
+Unscoped `rateguard` (PyPI) and `mem-bridge` (npm) are unrelated projects by other authors. Use the scoped names in docs and examples: `@varbees/rateguard-node`, `varbees-rateguard`.

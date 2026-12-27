@@ -385,7 +385,7 @@ synthetic traffic included so the numbers move from first load) plus the dashboa
 together. New docs page: `/docs/dashboard`.
 
 ### Known gaps, stated plainly
-- Node and Python have no admin handler yet — this session's admin API is Go-only.
+- Node and Python have no admin handler yet — the admin API is Go-only in this release.
 - The dashboard's "tweak" panel only covers rate limit and hourly token budget; day/month budgets
   and mode aren't exposed in the UI yet (the API supports all of them).
 
@@ -446,10 +446,7 @@ or async for Python).
 ### Test counts
 Go 126 (+8 from Store/conformance) · Node 52 (+6) · Python 54 (+6) — 232 total.
 
-### Also this session
-- `_cofounder/rateguard/rateguard-competitive-intel-2026-07-04.md`: the "Store
-  abstraction" gap identified there is closed (see status update at top of
-  that file).
+### Also in this release
 - Landing page rebuilt (`site/app/page.tsx`): scroll-driven narrative,
   corrected stat counters, real token-bucket-driven signature visual.
 - Agent-facing discovery closed a real gap: `rateguard.jsonld` existed in the

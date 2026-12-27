@@ -25,8 +25,6 @@ Every token consumed, every limit hit, every breaker trip is an enforced decisio
 
 **Watch a runaway agent get halted** (real wrapped client, local fake provider, no API key, ~20 seconds):
 
-<!-- demo GIF drops in here: packages/sdk-go/examples/runaway-demo/runaway.gif -->
-
 ```bash
 go run ./examples/runaway-demo    # from packages/sdk-go: a budget burns down, then RateGuard stops the loop
 ```
